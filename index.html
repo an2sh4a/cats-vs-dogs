@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cats vs Dogs</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f8;
+            color: #292d3e;
+        }
+
+        header {
+            background: #343b62;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .intro {
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .choices {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            padding: 30px 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        .animal {
+            font-size: 75px;
+        }
+
+        .card h2 {
+            margin: 12px 0;
+        }
+
+        button {
+            background: #555f96;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #343b62;
+        }
+
+        .results {
+            background: white;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Cats vs Dogs</h1>
+        <p>The ultimate pet popularity contest!</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Which one is your favourite?</h2>
+        <p class="intro">Choose your favourite animal and cast your vote.</p>
+
+        <div class="choices">
+
+            <div class="card">
+                <div class="animal"></div>
+                <h2>Cats</h2>
+                <p>Independent, playful and adorable.</p>
+                <button onclick="vote('cats')">Vote for Cats</button>
+            </div>
+
+            <div class="card">
+                <div class="animal"></div>
+                <h2>Dogs</h2>
+                <p>Loyal, friendly and full of energy.</p>
+                <button onclick="vote('dogs')">Vote for Dogs</button>
+            </div>
+
+        </div>
+
+        <div class="results">
+            <h3>Live Voting Results</h3>
+            <p>Cats: <span id="cats">0</span></p>
+            <p>Dogs: <span id="dogs">0</span></p>
+            <h3 id="message">Cast your first vote!</h3>
+        </div>
+
+    </div>
+
+    <footer>
+        Cats vs Dogs Application | Version 1.0
+    </footer>
+
+    <script>
+        let catVotes = 0;
+        let dogVotes = 0;
+
+        function vote(animal) {
+            if (animal === 'cats') {
+                catVotes++;
+            } else {
+                dogVotes++;
+            }
+
+            document.getElementById('cats').textContent = catVotes;
+            document.getElementById('dogs').textContent = dogVotes;
+
+            document.getElementById('message').textContent =
+                catVotes > dogVotes ? "Cats are winning!" :
+                dogVotes > catVotes ? "Dogs are winning!" :
+                "It's a tie!";
+        }
+    </script>
+
+</body>
+</html>

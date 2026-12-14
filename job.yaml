@@ -1,0 +1,17 @@
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cats-vs-dogs-report
+spec:
+  template:
+    spec:
+      containers:
+        - name: report-task
+          image: busybox:1.36
+          command: ["/bin/sh", "-c"]
+          args:
+            - echo "Generating Cats vs Dogs application report";
+              echo "Application report generated successfully"
+      restartPolicy: Never
+  backoffLimit: 2

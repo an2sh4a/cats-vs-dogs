@@ -1,0 +1,20 @@
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cats-vs-dogs-maintenance
+spec:
+  schedule: "*/2 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: maintenance-task
+              image: busybox:1.36
+              command: ["/bin/sh", "-c"]
+              args:
+                - echo "Starting Cats vs Dogs maintenance";
+                  echo "Cleaning temporary application data";
+                  echo "Maintenance completed successfully"
+          restartPolicy: OnFailure
