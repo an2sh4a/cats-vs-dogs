@@ -6,18 +6,30 @@ on:
       - main
 
 jobs:
-  build-and-test:
+  build-test-publish:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build Docker image
-        run: docker build -t cats-vs-dogs:test .
-
       - name: Test application
         run: |
           test -f index.html
           grep -q "Cats vs Dogs" index.html
           echo "Application test passed"
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and publish Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            anushka3004/cats-vs-dogs:latest
+            anushka3004/cats-vs-dogs:${{ github.sha }}
