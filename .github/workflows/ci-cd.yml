@@ -1,0 +1,23 @@
+name: Cats vs Dogs CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t cats-vs-dogs:test .
+
+      - name: Test application
+        run: |
+          test -f index.html
+          grep -q "Cats vs Dogs" index.html
+          echo "Application test passed"
